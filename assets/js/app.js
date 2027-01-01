@@ -73,6 +73,9 @@
       this.renderShell();
       this.go(flatItems.some(x => x.key === startView) ? startView : 'deck', true);
       try { history.replaceState(null, '', location.pathname + location.search + '#/' + this.currentView); } catch (e) {}
+      setTimeout(() => {
+        try { if (!localStorage.getItem('chq_ic_legal_accepted_v1') && window.LEGAL) window.LEGAL.showGate(); } catch (e) {}
+      }, 1100);
 
       // Ctrl+K 快捷键唤起全局搜索
       document.addEventListener('keydown', e => {
@@ -119,10 +122,15 @@
           </header>
           <main class="page" id="pageContent"></main>
           <footer style="padding:14px 22px 24px;font-size:11.5px;color:var(--text-muted);border-top:1px solid var(--border);background:var(--bg-panel)">
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1680px;margin:0 auto">
-              <span>CHQ 工业数智云（CHQ Industrial Cloud）· 工业数智平台与解决方案（v3.1 Enterprise）</span>
-              <span>平台业务数据为可交互仿真数据 · 产业方向引自国家公开政策</span>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1680px;margin:0 auto;align-items:center">
+              <span>© 2027 CHQ国际 · 陈宏强（CHENHONGQIANG）版权所有 · All Rights Reserved</span>
+              <span style="display:flex;gap:14px;flex-wrap:wrap">
+                <a href="javascript:void(0)" onclick="window.LEGAL && LEGAL.show('ip')" style="color:var(--primary,#1d4ed8);font-weight:700;text-decoration:none">知识产权与专利声明</a>
+                <a href="javascript:void(0)" onclick="window.LEGAL && LEGAL.show('terms')" style="color:var(--primary,#1d4ed8);font-weight:700;text-decoration:none">平台使用协议</a>
+                <a href="javascript:void(0)" onclick="window.LEGAL && LEGAL.show('ai')" style="color:var(--primary,#1d4ed8);font-weight:700;text-decoration:none">仿真数据与AI说明</a>
+              </span>
             </div>
+            <div style="max-width:1680px;margin:6px auto 0;color:var(--text-muted);font-size:11px">平台业务数据为可交互仿真数据，产业方向引自国家公开政策；本代码托管公开不等于开源授权，严禁未经授权复制、Fork 复用或商用。</div>
           </footer>
         </div>
         <nav class="mobile-bottom-nav" id="mobileBottomNav">
@@ -157,6 +165,9 @@
         <div class="side-foot">
           <div style="color:#e2e8f0;font-weight:600;margin-bottom:2px">1 个数智底座 · 3 类客群 · N 个场景</div>
           <div>支持公有云 / 本地化私有化 / 软硬一体数智一体机部署</div>
+            <div style="margin-top:7px;padding-top:6px;border-top:1px solid rgba(148,163,184,.2);font-size:11px;line-height:1.5">
+              <a href="javascript:void(0)" onclick="window.LEGAL && LEGAL.show('ip')" style="color:#93c5fd;text-decoration:none;font-weight:700">© 2027 CHQ国际 · 版权与许可声明 →</a>
+            </div>
         </div>`;
     },
 
